@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Connect — Mauritius</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --brand: #1D9E75; --bl: #E1F5EE; --bd: #085041;
+    --acc: #D85A30;   --al: #FAECE7;
+    --bg: #ffffff;    --bg2: #f7f8f6; --bg3: #f0f1ee;
+    --t1: #1a1a18;    --t2: #5a5c57; --t3: #9a9c97;
+    --br: rgba(0,0,0,0.10); --brm: rgba(0,0,0,0.18);
+    --radius: 10px;   --radius-lg: 14px;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t1); min-height: 100vh; }
+  h1, h2, h3, .logo-text { font-family: 'Syne', sans-serif; }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── PAGES ── */
+  .page { display: none; animation: fi .3s ease; }
+  .page.active { display: block; }
+  @keyframes fi { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .85rem 2rem; border-bottom: 0.5px solid var(--br);
+    position: sticky; top: 0; background: var(--bg); z-index: 300; gap: 1rem; flex-wrap: wrap;
+  }
+  .logo { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .logo-mark { background: var(--brand); color: #fff; border-radius: 7px; padding: 3px 9px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; }
+  .logo-text { font-size: 18px; font-weight: 700; color: var(--t1); }
+  .logo-text span { color: var(--brand); }
+  .nav-links { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+  .nav-links a { font-size: 13px; color: var(--t2); cursor: pointer; transition: color .2s; }
+  .nav-links a:hover { color: var(--brand); text-decoration: none; }
+  .nav-right { display: flex; gap: 8px; }
+  .nav-btn { border: 0.5px solid var(--brm); background: var(--bg); color: var(--t1); padding: 6px 14px; border-radius: 6px; font-size: 12px; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background .2s; }
+  .nav-btn:hover { background: var(--bg2); }
+  .nav-btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .nav-btn.primary:hover { opacity: .88; }
+
+  /* ── HERO ── */
+  .hero { padding: 3rem 2rem 2rem; max-width: 720px; margin: 0 auto; text-align: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--bl); color: var(--bd); font-size: 12px; padding: 4px 14px; border-radius: 20px; font-weight: 500; margin-bottom: 1rem; }
+  .hero h1 { font-size: 42px; font-weight: 700; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: .8rem; }
+  .hero h1 em { font-style: normal; color: var(--brand); }
+  .hero p { font-size: 16px; color: var(--t2); line-height: 1.75; margin-bottom: 1.5rem; }
+
+  /* ── SEARCH ── */
+  .search-box { display: flex; gap: 6px; background: var(--bg2); border: 0.5px solid var(--brm); border-radius: 12px; padding: 7px; max-width: 660px; margin: 0 auto 1.2rem; flex-wrap: wrap; }
+  .search-box input { flex: 1; min-width: 130px; border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--t1); outline: none; padding: 4px 8px; }
+  .search-box select { border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--t2); outline: none; padding: 4px 6px; cursor: pointer; }
+  .search-box button { background: var(--brand); color: #fff; border: none; padding: 8px 20px; border-radius: 8px; font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; }
+  .search-box button:hover { opacity: .88; }
+
+  /* ── STATS ── */
+  .stats { display: flex; justify-content: center; gap: 2.5rem; padding: 1.4rem 2rem; border-top: 0.5px solid var(--br); border-bottom: 0.5px solid var(--br); flex-wrap: wrap; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; color: var(--brand); }
+  .stat-lbl { font-size: 12px; color: var(--t2); margin-top: 2px; }
+
+  /* ── SECTION ── */
+  .sec { padding: 2rem; max-width: 960px; margin: 0 auto; }
+  .sec-hd { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.2rem; }
+  .sec-hd h2 { font-size: 19px; font-weight: 700; letter-spacing: -.3px; }
+  .sec-hd a { font-size: 12px; color: var(--brand); cursor: pointer; }
+  .sec-hd a:hover { text-decoration: underline; }
+
+  /* ── CATEGORIES ── */
+  .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; }
+  .ccat { background: var(--bg2); border: 0.5px solid var(--br); border-radius: var(--radius); padding: .85rem .6rem; text-align: center; cursor: pointer; transition: border-color .2s, background .2s; }
+  .ccat:hover { border-color: var(--brand); background: var(--bl); }
+  .ccat i { font-size: 22px; color: var(--brand); display: block; margin-bottom: 5px; }
+  .ccat .cn { font-size: 12px; font-weight: 500; display: block; }
+  .ccat .cc { font-size: 11px; color: var(--t2); display: block; margin-top: 1px; }
+
+  /* ── GRID ── */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+
+  /* ── SERVICE CARD ── */
+  .scard { background: var(--bg); border: 0.5px solid var(--br); border-radius: var(--radius-lg); padding: 1.1rem; cursor: pointer; transition: border-color .2s; position: relative; }
+  .scard:hover { border-color: var(--brand); }
+  .scard-top { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .av { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; font-family: 'Syne', sans-serif; }
+  .scard-info { flex: 1; min-width: 0; }
+  .scard-name { font-weight: 500; font-size: 14px; }
+  .scard-role { font-size: 12px; color: var(--t2); margin: 2px 0 4px; }
+  .scard-loc { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--t2); }
+  .scard-loc i { font-size: 13px; color: var(--brand); }
+  .scard-rate { font-weight: 500; font-size: 13px; color: var(--brand); text-align: right; flex-shrink: 0; }
+  .scard-rate small { display: block; font-size: 10px; color: var(--t2); font-weight: 400; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+  .tag { font-size: 10px; padding: 2px 8px; border-radius: 20px; background: var(--bg2); color: var(--t2); border: 0.5px solid var(--br); }
+  .scard-bot { display: flex; align-items: center; justify-content: space-between; }
+  .stars { color: #EF9F27; font-size: 11px; }
+  .stars-count { font-size: 11px; color: var(--t2); margin-left: 3px; }
+  .view-btn { background: var(--bl); color: var(--bd); border: none; padding: 5px 12px; border-radius: 6px; font-size: 11px; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; }
+  .view-btn:hover { background: #9FE1CB; }
+  .avail { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; padding: 2px 7px; border-radius: 20px; font-weight: 500; }
+  .avail::before { content: ''; width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+  .avail.now { background: #E1F5EE; color: #085041; }
+  .avail.now::before { background: #1D9E75; }
+  .avail.busy { background: #FAEEDA; color: #633806; }
+  .avail.busy::before { background: #EF9F27; }
+  .ubadge { position: absolute; top: 8px; right: 8px; background: var(--al); color: #993C1D; font-size: 9px; padding: 2px 7px; border-radius: 20px; font-weight: 500; }
+
+  /* ── JOB CARD ── */
+  .jcard { background: var(--bg); border: 0.5px solid var(--br); border-radius: var(--radius-lg); padding: 1.1rem; cursor: pointer; transition: border-color .2s; }
+  .jcard:hover { border-color: var(--brand); }
+  .jcard-top { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .jlogo { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; font-family: 'Syne', sans-serif; }
+  .jcard-info { flex: 1; min-width: 0; }
+  .jcard-title { font-weight: 500; font-size: 14px; line-height: 1.3; }
+  .jcard-co { font-size: 12px; color: var(--t2); margin: 2px 0; }
+  .jcard-loc { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--t2); }
+  .jcard-loc i { font-size: 13px; color: var(--brand); }
+  .jtype { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+  .jtype.job { background: #E6F1FB; color: #0C447C; }
+  .jtype.intern { background: #EEEDFE; color: #3C3489; }
+  .jtype.remote { background: var(--bl); color: var(--bd); }
+  .jcard-pay { font-weight: 500; font-size: 13px; color: var(--brand); text-align: right; flex-shrink: 0; }
+  .jcard-pay small { display: block; font-size: 10px; color: var(--t2); font-weight: 400; }
+  .jcard-bot { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+  .jcard-date { font-size: 11px; color: var(--t3); }
+  .apply-btn { background: var(--brand); color: #fff; border: none; padding: 5px 14px; border-radius: 6px; font-size: 11px; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; }
+  .apply-btn:hover { opacity: .88; }
+
+  /* ── PAGE TABS ── */
+  .page-tabs { display: flex; border-bottom: 0.5px solid var(--br); margin-bottom: 1.4rem; overflow-x: auto; }
+  .ptab { padding: 10px 18px; font-size: 13px; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; color: var(--t2); white-space: nowrap; background: transparent; border-top: none; border-left: none; border-right: none; font-family: 'DM Sans', sans-serif; transition: color .2s; }
+  .ptab.on { color: var(--brand); border-bottom-color: var(--brand); }
+
+  /* ── FILTER BAR ── */
+  .fbar { display: flex; gap: 7px; margin-bottom: 1.2rem; flex-wrap: wrap; align-items: center; }
+  .fbar input, .fbar select { padding: 8px 11px; border: 0.5px solid var(--brm); border-radius: 8px; background: var(--bg); color: var(--t1); font-family: 'DM Sans', sans-serif; font-size: 12px; outline: none; }
+  .fbar input { flex: 1; min-width: 150px; }
+  .fbar input:focus, .fbar select:focus { border-color: var(--brand); }
+  .fchip { padding: 5px 13px; border: 0.5px solid var(--brm); border-radius: 20px; font-size: 11px; cursor: pointer; background: var(--bg); color: var(--t2); white-space: nowrap; transition: all .2s; }
+  .fchip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  /* ── MODAL ── */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); align-items: center; justify-content: center; padding: 1rem; z-index: 500; }
+  .modal-bg.open { display: flex; }
+  .modal { background: var(--bg); border-radius: 16px; width: 100%; max-width: 500px; border: 0.5px solid var(--brm); max-height: 90vh; overflow-y: auto; }
+  .modal-head { padding: 1.2rem; border-bottom: 0.5px solid var(--br); display: flex; align-items: center; gap: 10px; position: sticky; top: 0; background: var(--bg); z-index: 1; }
+  .modal-av { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; font-family: 'Syne', sans-serif; flex-shrink: 0; }
+  .modal-close { margin-left: auto; background: var(--bg2); border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 14px; color: var(--t2); }
+  .modal-close:hover { background: var(--bg3); }
+  .modal-body { padding: 1rem 1.2rem; }
+  .modal-tabs { display: flex; border-bottom: 0.5px solid var(--br); margin-bottom: 1rem; }
+  .mtab { flex: 1; padding: 8px; text-align: center; font-size: 12px; cursor: pointer; border-bottom: 2px solid transparent; color: var(--t2); background: transparent; border-top: none; border-left: none; border-right: none; font-family: 'DM Sans', sans-serif; }
+  .mtab.on { color: var(--brand); border-bottom-color: var(--brand); }
+  .modal-panel { display: none; } .modal-panel.on { display: block; }
+  .mrow { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; padding: 8px 0; border-bottom: 0.5px solid var(--br); color: var(--t2); }
+  .mrow i { font-size: 15px; color: var(--brand); margin-top: 1px; flex-shrink: 0; }
+  .mrow:last-child { border: none; }
+  .mrow strong { color: var(--t1); }
+
+  /* ── BOOKING FORM ── */
+  .bform .fg { margin-bottom: .8rem; }
+  .bform label { display: block; font-size: 11px; font-weight: 500; color: var(--t2); margin-bottom: 4px; }
+  .bform input, .bform select, .bform textarea { width: 100%; padding: 8px 11px; border: 0.5px solid var(--brm); border-radius: 7px; background: var(--bg); color: var(--t1); font-family: 'DM Sans', sans-serif; font-size: 12px; outline: none; }
+  .bform input:focus, .bform select:focus, .bform textarea:focus { border-color: var(--brand); }
+  .bform textarea { resize: vertical; min-height: 70px; }
+  .book-btn { background: var(--brand); color: #fff; border: none; padding: 10px; border-radius: 8px; font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; width: 100%; margin-top: .5rem; }
+  .book-btn:hover { opacity: .88; }
+  .book-success { background: var(--bl); color: var(--bd); padding: 10px; border-radius: 8px; font-size: 12px; text-align: center; display: none; margin-top: .5rem; }
+
+  /* ── REVIEW ── */
+  .rcard { background: var(--bg2); border-radius: var(--radius); padding: 1rem; border: 0.5px solid var(--br); margin-bottom: 8px; }
+  .rcard-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .rav { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; font-family: 'Syne', sans-serif; }
+  .rcard-name { font-size: 13px; font-weight: 500; }
+  .rcard-stars { color: #EF9F27; font-size: 12px; margin-left: auto; }
+  .rcard-text { font-size: 12px; color: var(--t2); line-height: 1.6; }
+  .rcard-date { font-size: 11px; color: var(--t3); margin-top: 4px; }
+  .star-pick { display: flex; gap: 6px; margin-bottom: .8rem; }
+  .sp { font-size: 24px; cursor: pointer; color: var(--br); transition: color .1s; }
+  .sp.on { color: #EF9F27; }
+
+  /* ── FORMS ── */
+  .form-wrap { padding: 2rem; max-width: 560px; margin: 0 auto; }
+  .form-wrap h1 { font-size: 28px; font-weight: 700; letter-spacing: -.5px; margin-bottom: .5rem; }
+  .form-wrap .sub { font-size: 14px; color: var(--t2); margin-bottom: 1.5rem; line-height: 1.65; }
+  .fg2 { margin-bottom: 1rem; }
+  .fg2 label { display: block; font-size: 12px; font-weight: 500; color: var(--t2); margin-bottom: 5px; }
+  .fg2 input, .fg2 textarea, .fg2 select { width: 100%; padding: 9px 12px; border: 0.5px solid var(--brm); border-radius: 8px; background: var(--bg); color: var(--t1); font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; transition: border-color .2s; }
+  .fg2 input:focus, .fg2 textarea:focus, .fg2 select:focus { border-color: var(--brand); }
+  .fg2 textarea { resize: vertical; min-height: 90px; }
+  .btn-full { background: var(--brand); color: #fff; border: none; padding: 11px; border-radius: 8px; font-size: 14px; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; width: 100%; }
+  .btn-full:hover { opacity: .88; }
+  .fs { background: var(--bl); color: var(--bd); padding: 10px; border-radius: 8px; font-size: 13px; margin-top: .8rem; display: none; text-align: center; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .auth-tabs { display: flex; border: 0.5px solid var(--brm); border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; }
+  .at { flex: 1; padding: 9px; text-align: center; font-size: 13px; cursor: pointer; background: var(--bg); border: none; font-family: 'DM Sans', sans-serif; color: var(--t2); }
+  .at.active { background: var(--brand); color: #fff; }
+
+  /* ── BANNER ── */
+  .banner { background: var(--bl); border: 0.5px solid #9FE1CB; border-radius: var(--radius-lg); padding: 1.4rem 1.8rem; margin: 0 2rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; max-width: 960px; margin-left: auto; margin-right: auto; }
+  .banner h3 { font-size: 15px; font-weight: 600; color: var(--bd); margin-bottom: 3px; }
+  .banner p { font-size: 12px; color: #0F6E56; }
+  .ban-btn { background: var(--brand); color: #fff; border: none; padding: 9px 20px; border-radius: 7px; font-size: 12px; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 500; }
+  .ban-btn:hover { opacity: .88; }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 1.5rem; }
+  .about-card { background: var(--bg2); border-radius: var(--radius); padding: 1.1rem; border: 0.5px solid var(--br); }
+  .about-card i { font-size: 22px; color: var(--brand); display: block; margin-bottom: 8px; }
+  .about-card h3 { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+  .about-card p { font-size: 12px; color: var(--t2); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer { border-top: 0.5px solid var(--br); padding: 1.2rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+  .fl { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--brand); }
+  .fl span { color: var(--t1); }
+  footer p { font-size: 12px; color: var(--t3); }
+
+  /* ── APPLY MODAL ── */
+  .apply-modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); align-items: center; justify-content: center; padding: 1rem; z-index: 500; }
+  .apply-modal-bg.open { display: flex; }
+  .apply-modal { background: var(--bg); border-radius: 16px; width: 100%; max-width: 460px; border: 0.5px solid var(--brm); padding: 1.4rem; }
+  .apply-modal h3 { font-size: 17px; font-weight: 700; margin-bottom: .3rem; }
+  .apply-modal .sub { font-size: 13px; color: var(--t2); margin-bottom: 1.2rem; }
+  .apply-close { float: right; background: var(--bg2); border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 14px; color: var(--t2); }
+
+  /* ── NO RESULTS ── */
+  .no-results { color: var(--t2); font-size: 13px; padding: 1.5rem 0; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 30px; }
+    .two { grid-template-columns: 1fr; }
+    nav { padding: .7rem 1rem; }
+    .sec { padding: 1.4rem 1rem; }
+    .banner { margin: 0 1rem 1.5rem; }
+    footer { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <div class="logo" onclick="show('home')">
+    <div class="logo-mark">SC</div>
+    <div class="logo-text">Skills <span>Connect</span></div>
+  </div>
+  <div class="nav-links">
+    <a onclick="show('home')">Home</a>
+    <a onclick="show('services')">Services</a>
+    <a onclick="show('jobs')">Jobs &amp; Internships</a>
+    <a onclick="show('about')">About</a>
+    <a onclick="show('contact')">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="show('signup')">Log In</button>
+    <button class="nav-btn primary" onclick="show('signup')">Join Free</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge"><i class="ti ti-map-pin"></i> Made for Mauritius 🇲🇺</div>
+    <h1>Skills. Jobs.<br><em>Internships.</em><br>All in One Place.</h1>
+    <p>Skills Connect links Mauritian residents with trusted skilled workers, and connects job seekers &amp; students with employers offering real opportunities across the island.</p>
+    <div class="search-box">
+      <i class="ti ti-search" style="font-size:17px;color:var(--t2);padding:4px 2px 4px 6px;align-self:center"></i>
+      <input id="hq" type="text" placeholder="Skill, service, or job title...">
+      <select id="hl">
+        <option value="">📍 All Locations</option>
+        <option>Vacoas</option><option>Port Louis</option><option>Curepipe</option>
+        <option>Rose Hill</option><option>Quatre Bornes</option><option>Beau Bassin</option>
+        <option>Mahebourg</option><option>Flacq</option><option>Triolet</option>
+      </select>
+      <select id="htype">
+        <option value="">All Types</option>
+        <option value="service">Services</option>
+        <option value="job">Jobs</option>
+        <option value="internship">Internships</option>
+      </select>
+      <button onclick="doSearch()">Search</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div style="text-align:center"><div class="stat-num">1,200+</div><div class="stat-lbl">Skilled Workers</div></div>
+    <div style="text-align:center"><div class="stat-num">340+</div><div class="stat-lbl">Job Listings</div></div>
+    <div style="text-align:center"><div class="stat-num">80+</div><div class="stat-lbl">Internships</div></div>
+    <div style="text-align:center"><div class="stat-num">9</div><div class="stat-lbl">Districts</div></div>
+    <div style="text-align:center"><div class="stat-num">24/7</div><div class="stat-lbl">Available</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><h2>Browse by Service Category</h2></div>
+    <div class="cats">
+      <div class="ccat" onclick="goServices('Plumbing')"><i class="ti ti-droplet"></i><span class="cn">Plumbing</span><span class="cc">18 pros</span></div>
+      <div class="ccat" onclick="goServices('Electrical')"><i class="ti ti-bolt"></i><span class="cn">Electrical</span><span class="cc">24 pros</span></div>
+      <div class="ccat" onclick="goServices('Teaching')"><i class="ti ti-book"></i><span class="cn">Teaching</span><span class="cc">32 pros</span></div>
+      <div class="ccat" onclick="goServices('Cleaning')"><i class="ti ti-sparkles"></i><span class="cn">Cleaning</span><span class="cc">20 pros</span></div>
+      <div class="ccat" onclick="goServices('Carpentry')"><i class="ti ti-tools"></i><span class="cn">Carpentry</span><span class="cc">12 pros</span></div>
+      <div class="ccat" onclick="goServices('Painting')"><i class="ti ti-paint"></i><span class="cn">Painting</span><span class="cc">15 pros</span></div>
+      <div class="ccat" onclick="goServices('IT Support')"><i class="ti ti-device-laptop"></i><span class="cn">IT Support</span><span class="cc">14 pros</span></div>
+      <div class="ccat" onclick="goServices('Gardening')"><i class="ti ti-plant"></i><span class="cn">Gardening</span><span class="cc">10 pros</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><h2>Available Right Now</h2><a onclick="show('services')">See all →</a></div>
+    <div class="grid" id="home-svc"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><h2>Latest Jobs &amp; Internships</h2><a onclick="show('jobs')">See all →</a></div>
+    <div class="grid" id="home-jobs"></div>
+  </div>
+
+  <div class="banner">
+    <div>
+      <h3>Are you a skilled worker, freelancer, or employer in Mauritius?</h3>
+      <p>List your services or post a job/internship — completely free.</p>
+    </div>
+    <button class="ban-btn" onclick="show('signup')">Get Started Free →</button>
+  </div>
+</div>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<div id="page-services" class="page">
+  <div class="sec">
+    <div class="sec-hd"><h2>Find a Service Provider</h2></div>
+    <div class="fbar">
+      <input type="text" id="sq" placeholder="🔍  Search skill or name..." oninput="renderSvc()">
+      <select id="sc" onchange="renderSvc()">
+        <option value="">All Categories</option>
+        <option>Plumbing</option><option>Electrical</option><option>Teaching</option>
+        <option>Cleaning</option><option>Carpentry</option><option>Painting</option>
+        <option>IT Support</option><option>Gardening</option>
+      </select>
+      <select id="sl" onchange="renderSvc()">
+        <option value="">All Locations</option>
+        <option>Vacoas</option><option>Port Louis</option><option>Curepipe</option>
+        <option>Rose Hill</option><option>Quatre Bornes</option><option>Beau Bassin</option>
+        <option>Mahebourg</option><option>Flacq</option><option>Triolet</option>
+      </select>
+      <span class="fchip on" id="ca" onclick="setA('')">All</span>
+      <span class="fchip" id="cn2" onclick="setA('now')">🟢 Available Now</span>
+      <span class="fchip" id="cb" onclick="setA('busy')">🟡 Busy</span>
+    </div>
+    <div class="grid" id="svc-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════ JOBS ═══════════ -->
+<div id="page-jobs" class="page">
+  <div class="sec">
+    <div class="sec-hd"><h2>Jobs &amp; Internships</h2><a onclick="show('postjob')">+ Post a Job</a></div>
+    <div class="page-tabs">
+      <button class="ptab on" onclick="setJobTab('all',this)">All Listings</button>
+      <button class="ptab" onclick="setJobTab('job',this)">Jobs</button>
+      <button class="ptab" onclick="setJobTab('internship',this)">Internships</button>
+    </div>
+    <div class="fbar">
+      <input type="text" id="jq" placeholder="🔍  Job title or skill..." oninput="renderJobs()">
+      <select id="jl" onchange="renderJobs()">
+        <option value="">All Locations</option>
+        <option>Vacoas</option><option>Port Louis</option><option>Curepipe</option>
+        <option>Rose Hill</option><option>Remote</option>
+      </select>
+      <select id="jm" onchange="renderJobs()">
+        <option value="">All Work Types</option>
+        <option>Full-time</option><option>Part-time</option><option>Remote</option><option>Contract</option>
+      </select>
+    </div>
+    <div class="grid" id="jobs-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════ POST JOB ═══════════ -->
+<div id="page-postjob" class="page">
+  <div class="form-wrap">
+    <h1>Post a Job or Internship</h1>
+    <p class="sub">Reach thousands of Mauritian job seekers and students. Free to post.</p>
+    <div class="two">
+      <div class="fg2"><label>Job Title</label><input type="text" placeholder="e.g. Web Developer"></div>
+      <div class="fg2"><label>Company Name</label><input type="text" placeholder="Your company"></div>
+    </div>
+    <div class="two">
+      <div class="fg2"><label>Listing Type</label><select><option>Job</option><option>Internship</option></select></div>
+      <div class="fg2"><label>Work Type</label><select><option>Full-time</option><option>Part-time</option><option>Remote</option><option>Contract</option></select></div>
+    </div>
+    <div class="two">
+      <div class="fg2"><label>Location</label><select><option>Vacoas</option><option>Port Louis</option><option>Curepipe</option><option>Rose Hill</option><option>Remote</option></select></div>
+      <div class="fg2"><label>Salary / Stipend</label><input type="text" placeholder="e.g. Rs 25,000/mo"></div>
+    </div>
+    <div class="fg2"><label>Skills Required</label><input type="text" placeholder="e.g. Excel, Communication, Python"></div>
+    <div class="fg2"><label>Job Description</label><textarea placeholder="Describe the role, responsibilities and requirements..."></textarea></div>
+    <div class="fg2"><label>Application Deadline</label><input type="date"></div>
+    <button class="btn-full" onclick="document.getElementById('pjs').style.display='block'">Post Listing →</button>
+    <div id="pjs" class="fs">✅ Your listing is live! Job seekers can now find and apply.</div>
+  </div>
+</div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<div id="page-about" class="page">
+  <div class="sec" style="max-width:720px;text-align:center">
+    <h1 style="font-size:34px;font-weight:700;letter-spacing:-1px;margin-bottom:.8rem">About Skills Connect</h1>
+    <p style="font-size:15px;color:var(--t2);line-height:1.8">Skills Connect is a Mauritian platform with one goal: connect people who need help with people who can provide it — whether that's a plumber at midnight, a maths tutor before exams, or a company hiring fresh graduates for internships. 🇲🇺</p>
+    <div class="about-grid">
+      <div class="about-card"><i class="ti ti-tool"></i><h3>Service Listings</h3><p>Find skilled workers by category — plumbers, electricians, tutors, cleaners and more.</p></div>
+      <div class="about-card"><i class="ti ti-briefcase"></i><h3>Jobs &amp; Internships</h3><p>Employers post real opportunities. Job seekers and students apply directly.</p></div>
+      <div class="about-card"><i class="ti ti-map-pin"></i><h3>Search by Location</h3><p>Filter by skill and district — Vacoas to Mahebourg, islandwide coverage.</p></div>
+      <div class="about-card"><i class="ti ti-calendar-check"></i><h3>Booking System</h3><p>Book a service provider and receive instant confirmation. No phone tag needed.</p></div>
+      <div class="about-card"><i class="ti ti-star"></i><h3>Ratings &amp; Reviews</h3><p>Every provider has verified reviews from real clients so you always know what to expect.</p></div>
+      <div class="about-card"><i class="ti ti-shield-check"></i><h3>Verified Professionals</h3><p>ID-verified workers and background-checked employers. Safety first, always.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div id="page-contact" class="page">
+  <div class="form-wrap">
+    <h1>Contact Us</h1>
+    <p class="sub">Got a question or want to partner with us? We reply within 24 hours. Nou disponib pou ou! 🇲🇺</p>
+    <div class="fg2"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+    <div class="fg2"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+    <div class="fg2"><label>I am a...</label><select><option>Resident / Client</option><option>Skilled Worker / Freelancer</option><option>Employer</option><option>Student looking for internship</option><option>Job Seeker</option></select></div>
+    <div class="fg2"><label>Subject</label><select><option>General Enquiry</option><option>Register as a Provider</option><option>Post a Job / Internship</option><option>Report an Issue</option><option>Partnership</option></select></div>
+    <div class="fg2"><label>Message</label><textarea placeholder="Write your message here..."></textarea></div>
+    <button class="btn-full" onclick="document.getElementById('cfs').style.display='block'">Send Message →</button>
+    <div id="cfs" class="fs">✅ Message sent! We'll respond within 24 hours. Mersi!</div>
+  </div>
+</div>
+
+<!-- ═══════════ SIGNUP ═══════════ -->
+<div id="page-signup" class="page">
+  <div class="form-wrap">
+    <h1>Join Skills Connect</h1>
+    <p class="sub">Free for everyone — workers, clients, job seekers, students, and employers. 🇲🇺</p>
+    <div class="auth-tabs">
+      <button class="at active" onclick="swTab('su')">Sign Up</button>
+      <button class="at" onclick="swTab('li')">Log In</button>
+    </div>
+    <div id="form-su">
+      <div class="two">
+        <div class="fg2"><label>First Name</label><input type="text" placeholder="First name"></div>
+        <div class="fg2"><label>Last Name</label><input type="text" placeholder="Last name"></div>
+      </div>
+      <div class="fg2"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      <div class="fg2"><label>Phone</label><input type="tel" placeholder="+230 5XXX XXXX"></div>
+      <div class="fg2"><label>I am joining as a...</label>
+        <select><option>Client / Resident (need services)</option><option>Skilled Worker / Freelancer</option><option>Job Seeker</option><option>Student (looking for internship)</option><option>Employer (posting jobs)</option></select>
+      </div>
+      <div class="fg2"><label>District</label>
+        <select><option>Vacoas</option><option>Port Louis</option><option>Curepipe</option><option>Rose Hill</option><option>Quatre Bornes</option><option>Beau Bassin</option><option>Mahebourg</option><option>Flacq</option><option>Triolet</option></select>
+      </div>
+      <div class="fg2"><label>Password</label><input type="password" placeholder="Create a password"></div>
+      <button class="btn-full">Create Free Account →</button>
+    </div>
+    <div id="form-li" style="display:none">
+      <div class="fg2"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      <div class="fg2"><label>Password</label><input type="password" placeholder="Your password"></div>
+      <button class="btn-full">Log In →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SERVICE MODAL ═══════════ -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-av" id="m-av"></div>
+      <div>
+        <div style="font-weight:500;font-size:15px" id="m-name"></div>
+        <div style="font-size:12px;color:var(--t2)" id="m-role"></div>
+        <div id="m-avail" style="margin-top:3px"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="mtab on" onclick="mTab('info',this)">Info</button>
+        <button class="mtab" onclick="mTab('book',this)">Book</button>
+        <button class="mtab" onclick="mTab('reviews',this)">Reviews</button>
+      </div>
+      <div class="modal-panel on" id="mp-info">
+        <div class="mrow"><i class="ti ti-map-pin"></i><span id="m-loc"></span></div>
+        <div class="mrow"><i class="ti ti-clock"></i><span id="m-hours"></span></div>
+        <div class="mrow"><i class="ti ti-currency-dollar"></i><strong id="m-rate"></strong>&nbsp;<span style="font-size:11px;color:var(--t2)">— negotiable for longer jobs</span></div>
+        <div class="mrow"><i class="ti ti-star"></i><span id="m-stars"></span></div>
+        <div class="mrow"><i class="ti ti-phone"></i><span id="m-phone"></span></div>
+        <div class="mrow" style="border:none"><i class="ti ti-info-circle"></i><span id="m-bio"></span></div>
+      </div>
+      <div class="modal-panel" id="mp-book">
+        <div class="bform">
+          <div class="fg"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+230 5XXX XXXX"></div>
+          <div class="fg"><label>Preferred Date</label><input type="date"></div>
+          <div class="fg"><label>Preferred Time</label>
+            <select><option>Morning (7am–12pm)</option><option>Afternoon (12pm–5pm)</option><option>Evening (5pm–9pm)</option><option>Any time</option></select>
+          </div>
+          <div class="fg"><label>Service Needed</label><textarea placeholder="Briefly describe what you need..."></textarea></div>
+          <button class="book-btn" onclick="confirmBook()">Confirm Booking →</button>
+          <div class="book-success" id="book-ok">🎉 Booking confirmed! The provider will call you within 2 hours.</div>
+        </div>
+      </div>
+      <div class="modal-panel" id="mp-reviews">
+        <div id="review-list" style="margin-bottom:1rem"></div>
+        <div style="border-top:0.5px solid var(--br);padding-top:.8rem">
+          <p style="font-size:12px;font-weight:500;margin-bottom:.5rem">Leave a Review</p>
+          <div class="star-pick" id="star-pick">
+            <span class="sp" onclick="setStar(1)">★</span>
+            <span class="sp" onclick="setStar(2)">★</span>
+            <span class="sp" onclick="setStar(3)">★</span>
+            <span class="sp" onclick="setStar(4)">★</span>
+            <span class="sp" onclick="setStar(5)">★</span>
+          </div>
+          <textarea id="rev-text" style="width:100%;padding:8px;border:0.5px solid var(--brm);border-radius:7px;background:var(--bg);color:var(--t1);font-family:'DM Sans',sans-serif;font-size:12px;outline:none;resize:vertical;min-height:60px;margin-bottom:6px" placeholder="Share your experience..."></textarea>
+          <button onclick="submitReview()" style="background:var(--brand);color:#fff;border:none;padding:7px 16px;border-radius:7px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500">Submit Review</button>
+          <div id="rev-ok" style="font-size:12px;color:var(--bd);background:var(--bl);padding:7px;border-radius:7px;margin-top:6px;display:none">✅ Thank you for your review!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ JOB APPLY MODAL ═══════════ -->
+<div class="apply-modal-bg" id="apply-modal">
+  <div class="apply-modal">
+    <button class="apply-close" onclick="closeApply()">✕</button>
+    <h3 id="ap-title"></h3>
+    <p class="sub" id="ap-co"></p>
+    <div class="fg2"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+    <div class="fg2"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+    <div class="fg2"><label>Phone</label><input type="tel" placeholder="+230 5XXX XXXX"></div>
+    <div class="fg2"><label>Cover Letter / Why you're applying</label><textarea placeholder="Tell us why you're a great fit..."></textarea></div>
+    <button class="btn-full" onclick="document.getElementById('ap-ok').style.display='block'">Submit Application →</button>
+    <div id="ap-ok" class="fs">✅ Application submitted! The employer will contact you soon.</div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="fl">Skills <span>Connect</span> 🇲🇺</div>
+  <p>© 2025 Skills Connect — School Project · Local Services, Jobs &amp; Internships for Mauritius</p>
+</footer>
+
+<script>
+const SVCS = [
+  {id:1,name:"Jean-Pierre Valentin",init:"JP",role:"Plumber",cat:"Plumbing",loc:"Vacoas",avail:"now",rate:"Rs 800/hr",stars:4.9,reviews:42,phone:"+230 5712 3456",hours:"Available 24/7",bio:"10 years experience. Pipe repairs, leak fixing, bathroom installation.",tags:["Pipe Repair","Leak Fix","Bathroom"],col:"#E6F1FB",tc:"#0C447C",urgent:false,revs:[{n:"Anil R.",i:"AR",c:"#E1F5EE",tc:"#085041",s:5,t:"Fixed my burst pipe at 2am — absolute lifesaver!",d:"2 weeks ago"},{n:"Meera S.",i:"MS",c:"#EEEDFE",tc:"#3C3489",s:5,t:"Very professional and clean. Highly recommend.",d:"1 month ago"}]},
+  {id:2,name:"Ravi Goordeen",init:"RG",role:"Electrician",cat:"Electrical",loc:"Port Louis",avail:"now",rate:"Rs 950/hr",stars:4.8,reviews:61,phone:"+230 5834 7821",hours:"Mon–Sat 7am–8pm",bio:"Licensed electrician. Wiring, fuse boxes, CCTV installation.",tags:["Wiring","Fuse Box","CCTV"],col:"#FAEEDA",tc:"#633806",urgent:true,revs:[{n:"Kevin B.",i:"KB",c:"#FAEEDA",tc:"#633806",s:5,t:"Excellent work on my fuse box. On time and affordable.",d:"3 days ago"},{n:"Priya L.",i:"PL",c:"#FAECE7",tc:"#993C1D",s:4,t:"Good job overall, would book again.",d:"2 weeks ago"}]},
+  {id:3,name:"Priya Ramkissoon",init:"PR",role:"Maths Teacher",cat:"Teaching",loc:"Curepipe",avail:"now",rate:"Rs 500/hr",stars:5.0,reviews:28,phone:"+230 5923 1144",hours:"Weekdays 3pm–8pm, Weekends 9am–5pm",bio:"SC & HSC maths tutor with 8 years experience. Home visits & online.",tags:["Maths","SC","HSC"],col:"#EEEDFE",tc:"#3C3489",urgent:false,revs:[{n:"Roshan T.",i:"RT",c:"#EEEDFE",tc:"#3C3489",s:5,t:"My son passed SC with distinction thanks to Miss Priya!",d:"1 month ago"}]},
+  {id:4,name:"Sandra Labelle",init:"SL",role:"House Cleaner",cat:"Cleaning",loc:"Quatre Bornes",avail:"busy",rate:"Rs 400/hr",stars:4.7,reviews:55,phone:"+230 5641 9900",hours:"Daily 8am–6pm",bio:"Professional house cleaning — deep clean, laundry, ironing included.",tags:["Deep Clean","Laundry","Ironing"],col:"#E1F5EE",tc:"#085041",urgent:false,revs:[{n:"Claire M.",i:"CM",c:"#E1F5EE",tc:"#085041",s:5,t:"My house has never been this clean. Amazing job!",d:"5 days ago"}]},
+  {id:5,name:"Yannick Morel",init:"YM",role:"Carpenter",cat:"Carpentry",loc:"Rose Hill",avail:"now",rate:"Rs 700/hr",stars:4.6,reviews:33,phone:"+230 5788 2230",hours:"Mon–Fri 7am–5pm",bio:"Custom furniture, door fitting, kitchen cabinets. Free quote available.",tags:["Furniture","Doors","Cabinets"],col:"#FAECE7",tc:"#993C1D",urgent:false,revs:[{n:"David F.",i:"DF",c:"#FAECE7",tc:"#993C1D",s:5,t:"Built a beautiful kitchen for us. Very talented.",d:"3 weeks ago"}]},
+  {id:6,name:"Devi Lutchmun",init:"DL",role:"English Tutor",cat:"Teaching",loc:"Beau Bassin",avail:"now",rate:"Rs 450/hr",stars:4.9,reviews:47,phone:"+230 5870 3312",hours:"Daily 9am–9pm",bio:"BA English. Primary, secondary & adult learners. Online available.",tags:["English","Reading","Writing"],col:"#EAF3DE",tc:"#27500A",urgent:false,revs:[{n:"Nadia O.",i:"NO",c:"#EAF3DE",tc:"#27500A",s:5,t:"Patient and knowledgeable. My English improved a lot.",d:"2 weeks ago"}]},
+  {id:7,name:"Tom Alcindor",init:"TA",role:"IT Support",cat:"IT Support",loc:"Rose Hill",avail:"now",rate:"Rs 600/hr",stars:4.6,reviews:30,phone:"+230 5760 2298",hours:"Daily 9am–10pm",bio:"PC & laptop repair, network setup, virus removal, data recovery.",tags:["PC Repair","Networking","Data"],col:"#EEEDFE",tc:"#3C3489",urgent:false,revs:[{n:"Raj P.",i:"RP",c:"#EEEDFE",tc:"#3C3489",s:4,t:"Recovered my laptop data quickly. Good service.",d:"1 week ago"}]},
+  {id:8,name:"Meena Bundhoo",init:"MB",role:"Plumber",cat:"Plumbing",loc:"Curepipe",avail:"now",rate:"Rs 750/hr",stars:4.7,reviews:19,phone:"+230 5634 5500",hours:"Available 24/7",bio:"Emergency call-outs welcome. Drain unblocking specialist.",tags:["Emergency","Drains","Pipes"],col:"#E6F1FB",tc:"#0C447C",urgent:true,revs:[{n:"Sunita K.",i:"SK",c:"#E6F1FB",tc:"#0C447C",s:5,t:"Came within 20 minutes. Very professional.",d:"4 days ago"}]},
+  {id:9,name:"Kevin Brioche",init:"KB",role:"Painter",cat:"Painting",loc:"Port Louis",avail:"now",rate:"Rs 600/hr",stars:4.8,reviews:38,phone:"+230 5912 6677",hours:"Mon–Sat 7am–5pm",bio:"Interior & exterior painting. Waterproofing and texture finishes.",tags:["Interior","Exterior","Waterproof"],col:"#FCEBEB",tc:"#791F1F",urgent:false,revs:[{n:"Anne L.",i:"AL",c:"#FCEBEB",tc:"#791F1F",s:5,t:"Painted our whole house beautifully. Great value.",d:"1 month ago"}]},
+  {id:10,name:"Fatima Oozeer",init:"FO",role:"Gardener",cat:"Gardening",loc:"Quatre Bornes",avail:"busy",rate:"Rs 350/hr",stars:4.4,reviews:14,phone:"+230 5811 7743",hours:"Tue–Sun 7am–4pm",bio:"Lawn mowing, hedge trimming, garden design and seasonal planting.",tags:["Lawn","Hedges","Design"],col:"#EAF3DE",tc:"#27500A",urgent:false,revs:[{n:"Marc D.",i:"MD",c:"#EAF3DE",tc:"#27500A",s:4,t:"My garden looks amazing now. Will book again.",d:"3 weeks ago"}]},
+];
+
+const JOBS = [
+  {id:101,title:"Junior Web Developer",co:"ByteWave Ltd",coI:"BW",coC:"#E6F1FB",coTC:"#0C447C",type:"job",work:"Full-time",loc:"Port Louis",pay:"Rs 28,000/mo",tags:["HTML","CSS","JavaScript"],date:"2 days ago",desc:"Build and maintain websites for local businesses. Training provided."},
+  {id:102,title:"Marketing Internship",co:"NovaStar Agency",coI:"NS",coC:"#EEEDFE",coTC:"#3C3489",type:"internship",work:"Part-time",loc:"Rose Hill",pay:"Rs 8,000/mo",tags:["Social Media","Canva","Marketing"],date:"1 day ago",desc:"6-month internship. Learn digital marketing, content creation, and analytics."},
+  {id:103,title:"Accounting Officer",co:"FinCorp Mauritius",coI:"FC",coC:"#E1F5EE",coTC:"#085041",type:"job",work:"Full-time",loc:"Curepipe",pay:"Rs 35,000/mo",tags:["Accounting","Excel","SAGE"],date:"3 days ago",desc:"Manage accounts, payroll and financial reporting for SMEs."},
+  {id:104,title:"IT Support Internship",co:"TechHub MU",coI:"TH",coC:"#FAEEDA",coTC:"#633806",type:"internship",work:"Full-time",loc:"Vacoas",pay:"Rs 7,500/mo",tags:["IT","Networking","Windows"],date:"Today",desc:"3-month internship for IT students. Network setup and helpdesk support."},
+  {id:105,title:"Graphic Designer",co:"CreativeBox",coI:"CB",coC:"#FAECE7",coTC:"#993C1D",type:"job",work:"Remote",loc:"Remote",pay:"Rs 22,000/mo",tags:["Photoshop","Illustrator","Figma"],date:"5 days ago",desc:"Create visuals for print and digital campaigns for Mauritian brands."},
+  {id:106,title:"Teaching Assistant",co:"Académie du Soleil",coI:"AS",coC:"#EEEDFE",coTC:"#3C3489",type:"internship",work:"Part-time",loc:"Quatre Bornes",pay:"Rs 6,000/mo",tags:["Education","Maths","English"],date:"2 days ago",desc:"Support primary school teachers. Great for Education students."},
+  {id:107,title:"Electrical Technician",co:"PowerGrid MU",coI:"PG",coC:"#EAF3DE",coTC:"#27500A",type:"job",work:"Full-time",loc:"Mahebourg",pay:"Rs 30,000/mo",tags:["Electrical","Industrial","Safety"],date:"1 week ago",desc:"Install and maintain electrical systems for industrial clients."},
+  {id:108,title:"Customer Service Rep",co:"SkyLink Telecom",coI:"ST",coC:"#E6F1FB",coTC:"#0C447C",type:"job",work:"Full-time",loc:"Port Louis",pay:"Rs 18,000/mo",tags:["Communication","CRM","Creole"],date:"3 days ago",desc:"Handle customer queries in English, French and Creole. Training provided."},
+];
+
+let avFilter = '', jobTab = 'all', currentP = null, pickedStar = 0;
+
+function svcCard(p) {
+  return `<div class="scard" onclick="openModal(${p.id})">
+    ${p.urgent ? '<div class="ubadge">Urgent</div>' : ''}
+    <div class="scard-top">
+      <div class="av" style="background:${p.col};color:${p.tc}">${p.init}</div>
+      <div class="scard-info">
+        <div class="scard-name">${p.name}</div>
+        <div class="scard-role">${p.role}</div>
+        <div class="scard-loc"><i class="ti ti-map-pin"></i>${p.loc}, Mauritius</div>
+      </div>
+      <div class="scard-rate">${p.rate}<small>per hour</small></div>
+    </div>
+    <div class="tags">
+      <span class="avail ${p.avail}">${p.avail === 'now' ? 'Available Now' : 'Busy — call first'}</span>
+      ${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+    </div>
+    <div class="scard-bot">
+      <div><span class="stars">${'★'.repeat(Math.floor(p.stars))}${'☆'.repeat(5-Math.floor(p.stars))}</span><span class="stars-count">${p.stars} (${p.reviews})</span></div>
+      <button class="view-btn" onclick="event.stopPropagation();openModal(${p.id})">View &amp; Book</button>
+    </div>
+  </div>`;
+}
+
+function jobCard(j) {
+  return `<div class="jcard" onclick="openApply(${j.id})">
+    <div class="jcard-top">
+      <div class="jlogo" style="background:${j.coC};color:${j.coTC}">${j.coI}</div>
+      <div class="jcard-info">
+        <div class="jcard-title">${j.title}</div>
+        <div class="jcard-co">${j.co}</div>
+        <div class="jcard-loc"><i class="ti ti-map-pin"></i>${j.loc}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div class="jcard-pay">${j.pay}</div>
+        <div style="margin-top:4px;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end">
+          <span class="jtype ${j.type === 'internship' ? 'intern' : 'job'}">${j.type === 'internship' ? 'Internship' : 'Job'}</span>
+          ${j.work === 'Remote' ? '<span class="jtype remote">Remote</span>' : ''}
+        </div>
+      </div>
+    </div>
+    <div class="tags">${j.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    <div class="jcard-bot">
+      <span class="jcard-date">${j.date}</span>
+      <button class="apply-btn" onclick="event.stopPropagation();openApply(${j.id})">View &amp; Apply</button>
+    </div>
+  </div>`;
+}
+
+function renderSvc() {
+  const q = (document.getElementById('sq').value || '').toLowerCase();
+  const cat = document.getElementById('sc').value;
+  const loc = document.getElementById('sl').value;
+  const list = SVCS.filter(p => {
+    const mq = !q || p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q) || p.tags.join(' ').toLowerCase().includes(q);
+    return mq && (!cat || p.cat === cat) && (!loc || p.loc === loc) && (!avFilter || p.avail === avFilter);
+  });
+  document.getElementById('svc-grid').innerHTML = list.length ? list.map(svcCard).join('') : '<p class="no-results">No providers found. Try different filters.</p>';
+}
+
+function renderJobs() {
+  const q = (document.getElementById('jq').value || '').toLowerCase();
+  const loc = document.getElementById('jl').value;
+  const mode = document.getElementById('jm').value;
+  const list = JOBS.filter(j => {
+    const mq = !q || j.title.toLowerCase().includes(q) || j.tags.join(' ').toLowerCase().includes(q) || j.co.toLowerCase().includes(q);
+    return mq && (jobTab === 'all' || j.type === jobTab) && (!loc || j.loc === loc) && (!mode || j.work === mode);
+  });
+  document.getElementById('jobs-grid').innerHTML = list.length ? list.map(jobCard).join('') : '<p class="no-results">No listings found. Try different filters.</p>';
+}
+
+function setA(v) {
+  avFilter = v;
+  ['ca','cn2','cb'].forEach((id, i) => {
+    const c = document.getElementById(id);
+    if (c) c.className = 'fchip' + (v === ['', 'now', 'busy'][i] ? ' on' : '');
+  });
+  renderSvc();
+}
+
+function setJobTab(t, el) {
+  jobTab = t;
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('on'));
+  if (el) el.classList.add('on');
+  renderJobs();
+}
+
+function goServices(cat) {
+  show('services');
+  setTimeout(() => { document.getElementById('sc').value = cat; renderSvc(); }, 60);
+}
+
+function doSearch() {
+  const q = document.getElementById('hq').value;
+  const loc = document.getElementById('hl').value;
+  const type = document.getElementById('htype').value;
+  if (type === 'job' || type === 'internship') {
+    show('jobs');
+    setTimeout(() => { document.getElementById('jq').value = q; jobTab = type === 'job' ? 'job' : 'internship'; renderJobs(); }, 60);
+  } else {
+    show('services');
+    setTimeout(() => { document.getElementById('sq').value = q; if (loc) document.getElementById('sl').value = loc; renderSvc(); }, 60);
+  }
+}
+
+function openModal(id) {
+  const p = SVCS.find(x => x.id === id);
+  if (!p) return;
+  currentP = p; pickedStar = 0;
+  const av = document.getElementById('m-av');
+  av.style.cssText = `background:${p.col};color:${p.tc};width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;font-family:'Syne',sans-serif;flex-shrink:0`;
+  av.textContent = p.init;
+  document.getElementById('m-name').textContent = p.name;
+  document.getElementById('m-role').textContent = p.role;
+  document.getElementById('m-avail').innerHTML = `<span class="avail ${p.avail}">${p.avail === 'now' ? 'Available Now' : 'Busy — call first'}</span>`;
+  document.getElementById('m-loc').innerHTML = `<strong>Location:</strong> ${p.loc}, Mauritius`;
+  document.getElementById('m-hours').innerHTML = `<strong>Hours:</strong> ${p.hours}`;
+  document.getElementById('m-rate').textContent = p.rate;
+  document.getElementById('m-stars').innerHTML = `<strong>${p.stars}/5</strong> · ${p.reviews} reviews`;
+  document.getElementById('m-phone').innerHTML = `<strong>Phone:</strong> ${p.phone}`;
+  document.getElementById('m-bio').textContent = p.bio;
+  document.getElementById('book-ok').style.display = 'none';
+  document.getElementById('rev-ok').style.display = 'none';
+  document.querySelectorAll('.sp').forEach(s => s.classList.remove('on'));
+  document.getElementById('rev-text').value = '';
+  document.getElementById('review-list').innerHTML = p.revs.map(r => `
+    <div class="rcard">
+      <div class="rcard-top">
+        <div class="rav" style="background:${r.c};color:${r.tc}">${r.i}</div>
+        <div><div class="rcard-name">${r.n}</div></div>
+        <div class="rcard-stars">${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</div>
+      </div>
+      <div class="rcard-text">${r.t}</div>
+      <div class="rcard-date">${r.d}</div>
+    </div>`).join('');
+  mTab('info', null);
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+function openApply(id) {
+  const j = JOBS.find(x => x.id === id);
+  if (!j) return;
+  document.getElementById('ap-title').textContent = j.title;
+  document.getElementById('ap-co').textContent = j.co + ' · ' + j.loc + ' · ' + j.work;
+  document.getElementById('ap-ok').style.display = 'none';
+  document.getElementById('apply-modal').classList.add('open');
+}
+
+function closeApply() { document.getElementById('apply-modal').classList.remove('open'); }
+
+function confirmBook() { document.getElementById('book-ok').style.display = 'block'; }
+
+function setStar(n) {
+  pickedStar = n;
+  document.querySelectorAll('.sp').forEach((s, i) => s.classList.toggle('on', i < n));
+}
+
+function submitReview() {
+  if (!pickedStar) { alert('Please pick a star rating first!'); return; }
+  const t = document.getElementById('rev-text').value.trim();
+  if (!t) { alert('Please write a review!'); return; }
+  if (currentP) {
+    currentP.revs.unshift({ n: 'You', i: 'YO', c: '#E1F5EE', tc: '#085041', s: pickedStar, t: t, d: 'Just now' });
+    const rl = document.getElementById('review-list');
+    rl.innerHTML = `<div class="rcard"><div class="rcard-top"><div class="rav" style="background:#E1F5EE;color:#085041">YO</div><div><div class="rcard-name">You</div></div><div class="rcard-stars">${'★'.repeat(pickedStar)}${'☆'.repeat(5-pickedStar)}</div></div><div class="rcard-text">${t}</div><div class="rcard-date">Just now</div></div>` + rl.innerHTML;
+  }
+  document.getElementById('rev-ok').style.display = 'block';
+  document.getElementById('rev-text').value = '';
+  document.querySelectorAll('.sp').forEach(s => s.classList.remove('on'));
+  pickedStar = 0;
+}
+
+function mTab(id, el) {
+  document.querySelectorAll('.modal-panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.mtab').forEach(b => b.classList.remove('on'));
+  document.getElementById('mp-' + id).classList.add('on');
+  if (el) el.classList.add('on');
+  else document.querySelectorAll('.mtab')[0].classList.add('on');
+}
+
+function show(pg) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + pg);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+  if (pg === 'services') renderSvc();
+  if (pg === 'jobs') renderJobs();
+  if (pg === 'home') {
+    document.getElementById('home-svc').innerHTML = SVCS.filter(p => p.avail === 'now').slice(0, 4).map(svcCard).join('');
+    document.getElementById('home-jobs').innerHTML = JOBS.slice(0, 4).map(jobCard).join('');
+  }
+}
+
+function swTab(t) {
+  document.getElementById('form-su').style.display = t === 'su' ? 'block' : 'none';
+  document.getElementById('form-li').style.display = t === 'li' ? 'block' : 'none';
+  document.querySelectorAll('.at').forEach((b, i) => b.classList.toggle('active', (t === 'su' && i === 0) || (t === 'li' && i === 1)));
+}
+
+// Close modals on background click
+document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+document.getElementById('apply-modal').addEventListener('click', function(e) { if (e.target === this) closeApply(); });
+
+// Init home page
+document.getElementById('home-svc').innerHTML = SVCS.filter(p => p.avail === 'now').slice(0, 4).map(svcCard).join('');
+document.getElementById('home-jobs').innerHTML = JOBS.slice(0, 4).map(jobCard).join('');
+</script>
+</body>
+</html>
